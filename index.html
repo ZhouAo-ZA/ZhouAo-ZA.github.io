@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ao Zhou | Machine Learning Systems · Beihang University</title>
+  <meta name="description" content="Ao Zhou, Postdoctoral Researcher at Beihang University. Research on device–edge co-inference, efficient language models and graph learning systems.">
+  <meta name="author" content="Ao Zhou">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Ao Zhou · Beihang University">
+  <meta property="og:description" content="Machine learning systems for efficient inference on edge devices. Research, publications, patents and open source.">
+  <meta property="og:url" content="https://zhouao-za.github.io/">
+  <meta property="og:image" content="https://zhouao-za.github.io/ao-zhou.jpg">
+  <link rel="canonical" href="https://zhouao-za.github.io/">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('theme')
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <a href="#about" class="skip">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+    <symbol id="external" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="next" viewBox="0 0 20 20"><path d="M2.5 10h15M11 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#about" aria-label="Ao Zhou, home"><img src="mark.svg" width="48" height="33" alt=""></a>
+      <nav aria-label="Sections" id="sections">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#patents">Patents</a>
+        <a href="#activities">Activities</a>
+      </nav>
+      <button type="button" class="theme" aria-label="Switch color theme" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"/></svg>
+      </button>
+      <button type="button" class="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="sections" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" aria-labelledby="name">
+      <div class="wrap intro">
+        <div class="identity">
+          <h1 id="name">Ao Zhou</h1>
+          <p class="role">Postdoctoral Researcher</p>
+          <p class="university"><a href="https://soft.buaa.edu.cn/info/1016/2239.htm">School of Software</a>, <a href="https://ev.buaa.edu.cn/">Beihang University</a></p>
+        </div>
+        <div class="portrait">
+          <img src="ao-zhou.jpg" alt="Ao Zhou" width="252" height="327" fetchpriority="high">
+        </div>
+        <div class="bio">
+          <p>I build <strong>machine learning systems</strong> for edge devices. I study which parts of a model to run locally and which to offload to a nearby server to save energy while meeting real-time deadlines.</p>
+          <p>I earned my Ph.D. in Software Engineering at Beihang in 2025, advised by Professors Chunming Hu and Jianlei Yang.</p>
+        </div>
+        <div class="contact">
+          <a class="email" href="mailto:aozhou@buaa.edu.cn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+            aozhou@buaa.edu.cn
+          </a>
+          <a href="https://scholar.google.com/citations?user=czrX_cYAAAAJ&amp;hl=en">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 12 6.4-12 6.4L0 8.4zm-7 11 7 3.7 7-3.7v4.5c-4.7 3.7-9.3 3.7-14 0zM1.2 10.9l1.6.9v6.1H1.2z"/></svg>
+            Google Scholar
+          </a>
+          <a href="https://github.com/ZhouAo-ZA">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.14c-3.21.7-3.89-1.35-3.89-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.47.11-3.05 0 0 .97-.31 3.17 1.18a11.05 11.05 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.13v3.15c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research interests</h2>
+      <div class="topics">
+        <article>
+          <svg class="diagram" viewBox="0 0 64 48" aria-hidden="true">
+            <g class="tint"><path d="M5 20 16 14l11 6-11 6zM37 9 48 3l11 6-11 6z"/></g>
+            <path d="M5 20 16 14l11 6v13l-11 6-11-6zM5 20l11 6 11-6M16 26v13M37 9 48 3l11 6v13l-11 6-11-6zM37 9l11 6 11-6M48 15v13M37 15l11 6 11-6"/>
+            <path class="accent" d="M16 9V7q0-3 3-3h12m-4-3 4 3-4 3m21 26v2q0 3-3 3H33m4-3-4 3 4 3"/>
+          </svg>
+          <h3>Edge AI &amp; robotics</h3>
+          <p>How can a robot run a vision-language-action model at 20 Hz as network bandwidth changes?</p>
+          <div class="refs"><a href="#ecovla">EcoVLA</a><a href="#ace-gnn">ACE-GNN</a></div>
+        </article>
+        <article>
+          <svg class="diagram" viewBox="0 0 64 48" aria-hidden="true">
+            <g class="tint"><rect x="2" y="3" width="9" height="9" rx="2"/><rect x="26" y="3" width="9" height="9" rx="2"/><rect x="50" y="3" width="9" height="9" rx="2"/></g>
+            <g class="accent" stroke-dasharray="2 3"><rect x="14" y="3" width="9" height="9" rx="2"/><rect x="38" y="3" width="9" height="9" rx="2"/></g>
+            <path d="m6.5 16 8 8m16-8v8m24-8-8 8M3 28h55"/>
+            <g class="accent"><rect x="10" y="33" width="9" height="9" rx="2"/><rect x="26" y="33" width="9" height="9" rx="2"/><rect x="42" y="33" width="9" height="9" rx="2"/></g>
+          </svg>
+          <h3>Efficient LLM inference</h3>
+          <p>Which tokens can a language model skip when reading a long prompt without losing important context?</p>
+          <div class="refs"><a href="#sliminfer">SlimInfer</a><a href="#focus-dllm">Focus-dLLM</a></div>
+        </article>
+        <article>
+          <svg class="diagram" viewBox="0 0 64 48" aria-hidden="true">
+            <path d="M8 24 23 6l18 12 14 17-28 5L8 24l33-6-14 22-4-34M55 35l-5-28-9 11"/>
+            <g class="tint"><circle cx="8" cy="24" r="4.5"/><circle cx="23" cy="6" r="4.5"/><circle cx="55" cy="35" r="4.5"/><circle cx="50" cy="7" r="3.5"/></g>
+            <g class="nodes"><circle cx="41" cy="18" r="5"/><circle cx="27" cy="40" r="4.5"/></g>
+          </svg>
+          <h3>Graph learning systems</h3>
+          <p>How can we jointly design graph neural networks and map their operations to memory-limited devices?</p>
+          <div class="refs"><a href="#gcode">GCoDE</a><a href="#hgnas">HGNAS</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap block" id="publications" aria-labelledby="papers-title">
+      <div class="section-head">
+        <h2 id="papers-title">Publications</h2>
+        <div class="filter" role="group" aria-label="Publications to show" hidden>
+          <button type="button" aria-controls="papers" aria-pressed="true" data-view="selected">Selected</button>
+          <button type="button" aria-controls="papers" aria-pressed="false" data-view="all">All <span></span></button>
+        </div>
+      </div>
+      <p class="legend"><span>† Equal contribution</span><span>* Corresponding author</span></p>
+      <div id="papers">
+        <article class="paper selected" id="ecovla">
+          <div class="venue">APPT <span>2026</span></div>
+          <div>
+            <h3><a href="https://doi.org/10.1007/978-981-92-4805-6_46">EcoVLA: Energy-Efficient Device-Edge Co-inference for Vision-Language-Action Models Under Real-Time Constraints<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors"><strong>Ao Zhou</strong><sup>†</sup>, Bo Dai<sup>†</sup>, Le Yu, Xingyu Liu, Zeyu Hao, Lingkun Long, Chunming Hu, Jianlei Yang</p>
+            <p class="source">Advanced Parallel Processing Technologies · LNCS 16693, 625–631 (Springer, 2027)</p>
+            <div class="resources"><a href="https://arxiv.org/abs/2608.15502">arXiv</a></div>
+          </div>
+        </article>
+        <article class="paper selected" id="sliminfer">
+          <div class="venue">AAAI <span>2026</span></div>
+          <div>
+            <h3><a href="https://doi.org/10.1609/aaai.v40i38.40502">SlimInfer: Accelerating Long-Context LLM Inference via Dynamic Token Pruning<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors">Lingkun Long, Rubing Yang, Yushi Huang, Desheng Hui, <strong>Ao Zhou</strong><sup>*</sup>, Jianlei Yang<sup>*</sup></p>
+            <p class="source">AAAI Conference on Artificial Intelligence · 40(38), 32284–32292</p>
+            <div class="resources"><a href="https://arxiv.org/abs/2508.06447">arXiv</a> <a href="https://github.com/Longxmas/SlimInfer">Code</a></div>
+          </div>
+        </article>
+        <article class="paper selected" id="ace-gnn">
+          <div class="venue">IEEE TCAD <span>2026</span></div>
+          <div>
+            <h3><a href="https://doi.org/10.1109/TCAD.2025.3617863">ACE-GNN: Adaptive GNN Co-Inference With System-Aware Scheduling in Dynamic Edge Environments<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors"><strong>Ao Zhou</strong>, Jianlei Yang, Tong Qiao, Yingjie Qi, Xinming Wei, Cenlin Duan, Weisheng Zhao, Chunming Hu</p>
+            <p class="source">IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems · 45(5), 2334–2347</p>
+            <div class="resources"><a href="https://arxiv.org/abs/2511.11586">arXiv</a></div>
+          </div>
+        </article>
+        <article class="paper selected" id="gcode">
+          <div class="venue">IEEE TC <span>2026</span></div>
+          <div>
+            <h3><a href="https://doi.org/10.1109/TC.2025.3624262">GCoDE: Efficient Device-Edge Co-Inference for GNNs via Architecture-Mapping Co-Search<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors"><strong>Ao Zhou</strong>, Jianlei Yang, Tong Qiao, Yingjie Qi, Zhi Yang, Weisheng Zhao, Chunming Hu</p>
+            <p class="source">IEEE Transactions on Computers · 75(1), 58–72</p>
+            <div class="resources"><a href="https://arxiv.org/abs/2512.11856">arXiv</a> <a href="https://github.com/BUAA-CI-LAB/GCoDE-Predictor">Predictor code</a></div>
+          </div>
+        </article>
+        <article class="paper" id="focus-dllm">
+          <div class="venue">ACL <span>2026</span></div>
+          <div>
+            <h3><a href="https://aclanthology.org/2026.acl-long.556/">Focus-dLLM: Accelerating Long-Context Diffusion LLM Inference via Confidence-Guided Context Focusing<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors">Lingkun Long, Yushi Huang, Shihao Bai, Ruihao Gong, Jun Zhang, <strong>Ao Zhou</strong>, Jianlei Yang</p>
+            <p class="source">Annual Meeting of the Association for Computational Linguistics · 12146–12160</p>
+            <div class="resources"><a href="https://github.com/Longxmas/Focus-dLLM">Code</a></div>
+          </div>
+        </article>
+        <article class="paper" id="hpim">
+          <div class="venue">IEEE TCAD <span>2026</span></div>
+          <div>
+            <h3><a href="https://doi.org/10.1109/TCAD.2026.3710643">HPIM: Heterogeneous Processing-In-Memory-based Accelerator for Large Language Models Inference<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors">Cenlin Duan, Jianlei Yang, Rubing Yang, Yikun Wang, Yiou Wang, Lingkun Long, Yingjie Qi, Xiaolin He, <strong>Ao Zhou</strong>, Xueyan Wang, Weisheng Zhao</p>
+            <p class="source">IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems · Early Access</p>
+            <div class="resources"><a href="https://arxiv.org/abs/2509.12993">arXiv</a></div>
+          </div>
+        </article>
+        <article class="paper" id="megagraph">
+          <div class="venue">ICCD <span>2026</span></div>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2609.34420">MegaGraph: Towards Efficient Training of Large-Scale Graph Transformers with Automated Hybrid Parallelism<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors">Tong Qiao, <strong>Ao Zhou</strong>, Yingjie Qi, Chunming Hu, Jianlei Yang</p>
+            <p class="source">IEEE International Conference on Computer Design · Accepted · Preprint on arXiv</p>
+          </div>
+        </article>
+        <article class="paper" id="a3gnn">
+          <div class="venue">ICCD <span>2025</span></div>
+          <div>
+            <h3><a href="https://doi.org/10.1109/ICCD65941.2025.00019">Towards Affordable, Adaptive and Automatic GNN Training on CPU-GPU Heterogeneous Platforms<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors">Tong Qiao, <strong>Ao Zhou</strong>, Yingjie Qi, Yiou Wang, Han Wan, Jianlei Yang, Chunming Hu</p>
+            <p class="source">IEEE International Conference on Computer Design · 87–94</p>
+          </div>
+        </article>
+        <article class="paper selected" id="hgnas">
+          <div class="venue">IEEE TC <span>2024</span></div>
+          <div>
+            <h3><a href="https://doi.org/10.1109/TC.2024.3449108">HGNAS: Hardware-Aware Graph Neural Architecture Search for Edge Devices<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors"><strong>Ao Zhou</strong>, Jianlei Yang, Yingjie Qi, Tong Qiao, Yumeng Shi, Cenlin Duan, Weisheng Zhao, Chunming Hu</p>
+            <p class="source">IEEE Transactions on Computers · 73(12), 2693–2707</p>
+            <div class="resources"><a href="https://arxiv.org/abs/2408.12840">arXiv</a></div>
+          </div>
+        </article>
+        <article class="paper" id="dac24">
+          <div class="venue">DAC <span>2024</span></div>
+          <div>
+            <h3><a href="https://doi.org/10.1145/3649329.3655938">Graph Neural Networks Automated Design and Deployment on Device-Edge Co-Inference Systems<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors"><strong>Ao Zhou</strong>, Jianlei Yang, Tong Qiao, Yingjie Qi, Zhi Yang, Weisheng Zhao, Chunming Hu</p>
+            <p class="source">ACM/IEEE Design Automation Conference · ChinaSys Spotlight</p>
+          </div>
+        </article>
+        <article class="paper" id="gnnavigator">
+          <div class="venue">DAC <span>2024</span></div>
+          <div>
+            <h3><a href="https://doi.org/10.1145/3649329.3656504">GNNavigator: Towards Adaptive Training of Graph Neural Networks via Automatic Guideline Exploration<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors">Tong Qiao, Jianlei Yang, Yingjie Qi, <strong>Ao Zhou</strong>, Chen Bai, Bei Yu, Weisheng Zhao, Chunming Hu</p>
+            <p class="source">ACM/IEEE Design Automation Conference · 1–6</p>
+          </div>
+        </article>
+        <article class="paper" id="cal">
+          <div class="venue">IEEE CAL <span>2024</span></div>
+          <div>
+            <h3><a href="https://doi.org/10.1109/LCA.2023.3326170">Architectural Implications of GNN Aggregation Programming Abstractions<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors">Yingjie Qi, Jianlei Yang, <strong>Ao Zhou</strong>, Tong Qiao, Chunming Hu</p>
+            <p class="source">IEEE Computer Architecture Letters · 23(1), 125–128</p>
+          </div>
+        </article>
+        <article class="paper" id="dac23">
+          <div class="venue">DAC <span>2023</span></div>
+          <div>
+            <h3><a href="https://doi.org/10.1109/DAC56929.2023.10247875">Hardware-Aware Graph Neural Network Automated Design for Edge Computing Platforms<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors"><strong>Ao Zhou</strong>, Jianlei Yang, Yingjie Qi, Yumeng Shi, Tong Qiao, Weisheng Zhao, Chunming Hu</p>
+            <p class="source">ACM/IEEE Design Automation Conference · ChinaSys oral presentation</p>
+          </div>
+        </article>
+        <article class="paper" id="dp-nets">
+          <div class="venue">Integration <span>2022</span></div>
+          <div>
+            <h3><a href="https://doi.org/10.1016/j.vlsi.2021.10.002">DP-Nets: Dynamic programming assisted quantization schemes for DNN compression and acceleration<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors">Dingcheng Yang, Wenjian Yu, Xiangyun Ding, <strong>Ao Zhou</strong>, Xiaoyi Wang</p>
+            <p class="source">Integration, the VLSI Journal · 82, 147–154</p>
+          </div>
+        </article>
+        <article class="paper" id="rtas">
+          <div class="venue">RTAS <span>2021</span></div>
+          <div>
+            <h3><a href="https://doi.org/10.1109/RTAS52030.2021.00048">Brief Industry Paper: Optimizing Memory Efficiency of Graph Neural Networks on Edge Computing Platforms<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors"><strong>Ao Zhou</strong>, Jianlei Yang, Yeqi Gao, Tong Qiao, Yingjie Qi, Xiaoyi Wang, Yunli Chen, Pengcheng Dai, Weisheng Zhao, Chunming Hu</p>
+            <p class="source">IEEE Real-Time and Embedded Technology and Applications Symposium · 445–448</p>
+            <div class="resources"><a href="https://github.com/BUAA-CI-LAB/GNN-Feature-Decomposition">Code</a></div>
+          </div>
+        </article>
+      </div>
+      <button type="button" class="show-all" aria-controls="papers" hidden>View all publications <svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+    </section>
+    <section class="wrap block" id="patents" aria-labelledby="patents-title">
+      <h2 id="patents-title">Granted patents</h2>
+      <ul class="patent-list">
+        <li>
+          <time datetime="2026-05-15">May 2026</time>
+          <div><h3>Method and apparatus for graph neural network architecture search</h3>
+          <p>Jianlei Yang, <strong>Ao Zhou</strong>, Chunming Hu</p></div>
+          <a href="https://patents.google.com/patent/CN116484906B/en">CN116484906B<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </li>
+        <li>
+          <time datetime="2025-11-21">Nov 2025</time>
+          <div><h3>Architecture search and deployment for device–edge collaborative graph neural networks</h3>
+          <p>Jianlei Yang, <strong>Ao Zhou</strong>, Chunming Hu</p></div>
+          <a href="https://patents.google.com/patent/CN119476391B/en">CN119476391B<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </li>
+        <li>
+          <time datetime="2024-04-05">Apr 2024</time>
+          <div><h3>A heterogeneous CPU–FPGA system for random walks on large graphs</h3>
+          <p><strong>Ao Zhou</strong>, Yunli Chen, Xiaoyi Wang</p></div>
+          <a href="https://patents.google.com/patent/CN112667562B/en">CN112667562B<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </li>
+      </ul>
+    </section>
+    <section class="wrap block" id="activities" aria-labelledby="activities-title">
+      <h2 id="activities-title">Academic activities</h2>
+      <div class="activities">
+        <div>
+          <h3>Open source</h3>
+          <p>I contributed feature decomposition to <a href="https://github.com/pyg-team/pytorch_geometric/pull/3101">PyTorch Geometric</a>. It reduces peak memory use by processing node features in smaller chunks during message passing.</p>
+          <h3>Peer review</h3>
+          <p>I have reviewed for IEEE TCAD, TPDS, TCE, TIE and TVLSI, among other journals.</p>
+        </div>
+        <div>
+          <h3>Selected honors &amp; support</h3>
+          <dl>
+            <dt>2026</dt><dd>China Postdoctoral Science Foundation grant</dd>
+            <dt>2025</dt><dd>Outstanding Graduate, Beihang University</dd>
+            <dt>2024, 2023</dt><dd>DAC Young Fellow</dd>
+          </dl>
+          <h3>Selected talks</h3>
+          <p>ChinaSys Spotlight (2024), ChinaSys oral presentation (2023) and the Design Automation Conference (2024, 2023).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><span>Ao Zhou <span class="divide">/</span> Updated December 2026</span><a href="#about">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>
