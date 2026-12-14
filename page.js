@@ -1,9 +1,12 @@
 const root = document.documentElement
+const zh = root.lang.startsWith('zh')
 const theme = document.querySelector('.theme')
 const preference = matchMedia('(prefers-color-scheme: dark)')
 function setTheme(mode) {
   root.dataset.theme = mode
-  theme.setAttribute('aria-label', mode === 'dark' ? 'Use light theme' : 'Use dark theme')
+  const light = zh ? '切换到浅色模式' : 'Use light theme'
+  const dark = zh ? '切换到深色模式' : 'Use dark theme'
+  theme.setAttribute('aria-label', mode === 'dark' ? light : dark)
 }
 function systemTheme() {
   setTheme(preference.matches ? 'dark' : 'light')
@@ -44,8 +47,11 @@ const papers = [...document.querySelectorAll('.paper')]
 function displayPapers(all) {
   papers.forEach(paper => { paper.hidden = !all && !paper.classList.contains('selected') })
   togglePapers.setAttribute('aria-expanded', String(all))
-  togglePapers.textContent = all ? 'Show recent' : 'View all ' + papers.length
-  heading.textContent = all ? 'All publications' : 'Recent publications'
+  const viewAll = zh ? '查看全部 ' + papers.length + ' 篇' : 'View all ' + papers.length
+  togglePapers.textContent = all ? (zh ? '仅看近期' : 'Show recent') : viewAll
+  heading.textContent = zh
+    ? (all ? '全部论文' : '近期论文')
+    : (all ? 'All publications' : 'Recent publications')
 }
 togglePapers.hidden = false
 togglePapers.addEventListener('click', () => {
@@ -73,7 +79,12 @@ function highlightSection() {
   sections.forEach((section, i) => {
     if (section.getBoundingClientRect().top <= 110) current = i
   })
-  if (innerHeight + scrollY >= root.scrollHeight - 2) current = nav.length - 1
+  if (innerHeight + scrollY >= root.scrollHeight - 2) {
+    // On tall screens several anchors can share the last scroll position.
+    const requested = nav.findIndex(a => a.hash === location.hash)
+    const top = sections[requested]?.getBoundingClientRect().top
+    current = top >= parseFloat(getComputedStyle(root).scrollPaddingTop) - 1 ? requested : nav.length - 1
+  }
   nav.forEach((a,i) => {
     if (i === current) a.setAttribute('aria-current', 'location')
     else a.removeAttribute('aria-current')
@@ -82,3 +93,16 @@ function highlightSection() {
 highlightSection()
 window.addEventListener('scroll', highlightSection, {passive:true})
 window.addEventListener('resize', highlightSection)
+window.addEventListener('hashchange', highlightSection)
+
+// Retain a shared section or a specific paper when switching languages.
+const language = document.querySelector('.language')
+const counterpart = language.getAttribute('href')
+function updateLanguageLink() {
+  const hash = location.hash
+  const target = document.getElementById(hash.slice(1))
+  const shared = ['#research', '#publications', '#activities'].includes(hash) || target?.matches('.paper')
+  language.href = counterpart + (shared ? hash : '')
+}
+updateLanguageLink()
+window.addEventListener('hashchange', updateLanguageLink)
