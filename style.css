@@ -29,7 +29,7 @@
 }
 * { box-sizing:border-box }
 html { scroll-padding-top:var(--header) }
-body,h1,h2,h3,p,dl,dd,ul { margin:0 }
+body,h1,h2,h3,p,dl,dd { margin:0 }
 body {
   font:16px/1.65 var(--sans);
   background:var(--bg);
@@ -50,8 +50,6 @@ button:hover { color:var(--blue) }
 .wrap { width:min(1060px,88%); margin-inline:auto }
 .skip { position:fixed; top:-6rem; left:1rem; padding:.5rem 1rem; background:var(--bg); z-index:5 }
 .skip:focus { top:.75rem }
-.symbols { position:absolute }
-.icon { width:1em; height:1em; vertical-align:-.12em; margin-left:.22em; color:var(--blue) }
 header {
   position:sticky;
   top:0;
@@ -135,7 +133,7 @@ nav a[aria-current]::after {
 .topics h3 { font-size:1.115rem; letter-spacing:-.023em }
 .topics p { grid-column:1/-1; margin:.6rem 0 .7rem; align-self:start; font-size:.98rem; line-height:1.55; text-wrap:pretty }
 .refs { grid-column:1/-1; gap:1.15rem }
-.refs a,.resources a,.patent-list a { font-size:.9rem; font-weight:550 }
+.refs a,.resources a { font-size:.9rem; font-weight:550 }
 .refs a::after { content:"↓"; margin-left:.22rem; font-size:.95em }
 
 /* Recent publications. The complete citation stays available in each row. */
@@ -145,8 +143,8 @@ nav a[aria-current]::after {
 #toggle-papers::after { content:"↓"; display:inline-block; margin-left:.4rem }
 #toggle-papers[aria-expanded=true]::after { content:"↑" }
 #toggle-papers:hover { text-decoration:underline; text-underline-offset:.23em }
-#papers,.patent-list { margin-top:1.4rem }
-.paper,.patent-list li {
+#papers { margin-top:1.4rem }
+.paper {
   display:grid;
   grid-template-columns:130px 1fr;
   gap:1.25rem;
@@ -155,7 +153,7 @@ nav a[aria-current]::after {
   scroll-margin-top:1rem;
 }
 .paper { position:relative; padding-right:3.1rem }
-.paper:last-child,.patent-list li:last-child { padding-bottom:.5rem }
+.paper:last-child { padding-bottom:.5rem }
 .paper:target h3 a,.paper h3 a:hover { color:var(--blue) }
 .venue { color:var(--blue); font-size:.91rem; font-weight:650; line-height:1.5; padding-top:.08rem }
 .venue span { margin-left:.25rem; color:var(--muted); font-weight:450 }
@@ -171,18 +169,13 @@ summary::-webkit-details-marker { display:none }
 .paper summary:hover,.paper details[open] summary { background:var(--wash); color:var(--blue) }
 .paper summary svg { width:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round }
 .paper details[open] path + path { display:none }
-.authors,.patent-list p { font-size:.94rem; margin-top:.55rem }
+.authors { font-size:.94rem; margin-top:.55rem }
 .authors span { display:block; color:var(--muted); font-size:.86rem }
 sup { color:var(--blue); line-height:0; font-weight:bold }
 .source { color:var(--muted); margin-top:.12rem; font-size:.91rem }
 .resources { display:flex; gap:.45rem 1.25rem; flex-wrap:wrap; margin-top:.38rem }
 /* Other work */
-.patent-list { padding:0; list-style:none }
-.patent-list li { grid-template-columns:130px 1fr auto; padding-top:1.15rem; padding-bottom:1.15rem }
-.patent-list time,dt { color:var(--muted); font-size:.94rem; font-variant-numeric:tabular-nums }
-.patent-list h3 { font-size:1.06rem }
-.patent-list p { margin-top:.15rem }
-.patent-list a { align-self:start }
+dt { color:var(--muted); font-size:.94rem; font-variant-numeric:tabular-nums }
 .activities { display:grid; grid-template-columns:1fr 1fr; gap:9%; margin-top:1.8rem }
 .activities h3 { font-size:1.13rem; margin-bottom:.45rem }
 .activities h3:not(:first-child) { margin-top:1.45rem }
@@ -202,8 +195,7 @@ footer .wrap { padding:1.65rem 0 }
   .portrait::before { width:225%; left:-62.5%; mask-image:linear-gradient(90deg,transparent 20%,black 32%,black 75%,transparent) }
   .topics h3 { font-size:1.055rem }
   .topics { gap:1.65rem }
-  .paper,.patent-list li { grid-template-columns:120px 1fr; gap:.5rem 1rem }
-  .patent-list a { grid-column:2 }
+  .paper { grid-template-columns:120px 1fr; gap:.5rem 1rem }
 }
 @media (max-width:980px) {
   .bar { gap:1rem }
@@ -264,15 +256,14 @@ footer .wrap { padding:1.65rem 0 }
   .diagram { width:35px; height:28px }
   .section-head { gap:.25rem .8rem }
   #toggle-papers { font-size:.88rem; padding-left:0 }
-  #papers,.patent-list { margin-top:1rem }
-  .paper,.patent-list li { display:block; padding:1.02rem 0 }
-  .patent-list a { display:inline-block; margin-top:.42rem }
-  .venue,.patent-list time { display:block; margin-bottom:.35rem; font-size:.91rem }
+  #papers { margin-top:1rem }
+  .paper { display:block; padding:1.02rem 0 }
+  .venue { display:block; margin-bottom:.35rem; font-size:.91rem }
   .venue { margin-right:2.4rem }
   .venue em { display:inline; margin-left:.7rem }
   .paper summary { top:.44rem; right:0; width:40px; height:40px }
-  .paper h3,.patent-list h3 { font-size:1.01rem; text-wrap:pretty }
-  .authors,.source,.patent-list p { font-size:.91rem; line-height:1.57 }
+  .paper h3 { font-size:1.01rem; text-wrap:pretty }
+  .authors,.source { font-size:.91rem; line-height:1.57 }
   .activities { grid-template-columns:1fr; gap:1.45rem }
   footer .wrap { font-size:.79rem; gap:1rem; flex-wrap:wrap }
   .divide { margin-inline:.15rem }
@@ -298,7 +289,7 @@ footer .wrap { padding:1.65rem 0 }
 @media print {
   header,footer,#toggle-papers,.portrait::before,.diagram,summary { display:none!important }
   .paper[hidden] { display:grid!important }
-  .paper,.topics article,.patent-list li,.activities { break-inside:avoid }
+  .paper,.topics article,.activities { break-inside:avoid }
   .block,.intro { padding:1rem 0 }
   .portrait img { width:120px }
   .wrap { width:100% }
