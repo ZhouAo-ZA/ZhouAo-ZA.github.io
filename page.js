@@ -38,30 +38,24 @@ document.addEventListener('focusin', e => {
   if (!e.target.closest('header')) closeMenu()
 })
 
-const filters = document.querySelector('.filter')
-const showAll = document.querySelector('.show-all')
-const publications = document.querySelector('#publications')
+const togglePapers = document.querySelector('#toggle-papers')
+const heading = document.querySelector('#papers-title')
 const papers = [...document.querySelectorAll('.paper')]
-const controls = [...filters.querySelectorAll('button')]
-filters.querySelector('span').textContent = papers.length
 function displayPapers(all) {
   papers.forEach(paper => { paper.hidden = !all && !paper.classList.contains('selected') })
-  controls.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.view === 'all') === all)))
-  showAll.hidden = all
+  togglePapers.setAttribute('aria-expanded', String(all))
+  togglePapers.textContent = all ? 'Show recent' : 'View all ' + papers.length
+  heading.textContent = all ? 'All publications' : 'Recent publications'
 }
-filters.hidden = false
-controls.forEach(button => button.addEventListener('click', () => {
-  displayPapers(button.dataset.view === 'all')
-}))
-showAll.addEventListener('click', () => {
-  displayPapers(true)
-  publications.scrollIntoView()
-  controls[1].focus({ preventScroll:true })
+togglePapers.hidden = false
+togglePapers.addEventListener('click', () => {
+  displayPapers(togglePapers.getAttribute('aria-expanded') === 'false')
 })
 function revealPaper(hash) {
   const target = document.getElementById(hash.slice(1))
-  if (target?.matches('.paper[hidden]')) {
-    displayPapers(true)
+  if (target?.matches('.paper')) {
+    if (target.hidden) displayPapers(true)
+    target.querySelector('details').open = true
     target.scrollIntoView()
   }
 }
